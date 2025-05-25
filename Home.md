@@ -13,7 +13,7 @@ A ativação de dispositivos agregados (como module-combine-sink).
 Configurações de mute/unmute para sinks/sources.
 Isso permitirá alternar rapidamente entre diferentes cenários de saída de áudio (e.g., "Sala de Estar - Caixas + Fones", "Escritório - Fone USB", "Modo Apresentação - Apenas HDMI"). A escolha do perfil será via API.
 
-#Automação e Agendamento
+# Automação e Agendamento
 A automação será uma parte fundamental para gerenciar o áudio de forma programada:
 
 Agendamento Tipo Cron: Definição de regras de agendamento com uma sintaxe similar ao cron para ativar, desativar o áudio, ou mudar para um perfil de áudio específico em horários e datas predefinidas.
