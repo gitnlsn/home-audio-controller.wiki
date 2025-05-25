@@ -33,3 +33,65 @@ pactl e pacmd para gerenciamento de áudio (volume, sinks, sources, mute, dispos
 mpv para reprodução de mídia.
 bluetoothctl ou outros comandos relevantes para o gerenciamento de dispositivos Bluetooth (pareamento, conexão, etc., se necessário).
 Essa aplicação visa criar uma solução flexível e poderosa para o controle centralizado de áudio Bluetooth em ambientes Ubuntu, permitindo uma automação avançada e personalização através de perfis de configuração.
+
+
+![Screenshot 2025-05-25 at 12 18 58](https://github.com/user-attachments/assets/8a0c4770-7d0d-4c24-8966-3c2171a04c5c)
+
+```mermaidjs
+graph TD
+    %% Definição dos Subgrafos
+    subgraph Cliente[Cliente da API]
+        A[Navegador / App / Script] --> B(Requisições HTTP / API)
+    end
+
+    subgraph ServidorNodejs[Servidor Node.js]
+        C{Aplicação Node.js}
+        B --> C
+
+        subgraph ModulosInternos[Módulos Internos]
+            C --> D[Módulo de API HTTP]
+            C --> G[Módulo de Gerenciamento de Perfis]
+            C --> E[Módulo de Controle de Áudio]
+            C --> F[Módulo de Agendamento Cron]
+            G -- "aplica perfil" --> E
+            F -- "ativa/muda perfil" --> E
+            F -- "ativa/muda perfil" --> G
+        end
+
+        subgraph InteracaoSO[Interação com o SO]
+            E -- "exec/spawn" --> H[Comando pactl / pacmd]
+            E -- "exec/spawn" --> I[Comando mpv]
+            E -- "exec/spawn" --> J[Comandos Bluetooth]
+        end
+    end
+
+    subgraph SistemaUbuntu[Sistema Ubuntu - Host]
+        H --> K[Serviço PulseAudio / PipeWire]
+        I --> L[Saída de Áudio do Sistema]
+        J --> M[Serviço Bluetooth do Ubuntu]
+    end
+
+    subgraph DispositivosFisicos[Dispositivos Físicos]
+        K --> N[Dispositivos de Áudio]
+        L --> N
+        M --> O[Dispositivos Bluetooth Conectados]
+        O --> N
+    end
+
+    %% Definição dos Estilos (coloque sempre depois da definição completa do grafo)
+    style A fill:#D0E0FF,stroke:#333,stroke-width:2px
+    style B fill:#FFF0D0,stroke:#333,stroke-width:2px
+    style C fill:#D0FFD0,stroke:#333,stroke-width:2px
+    style D fill:#FFFACD,stroke:#333,stroke-width:1px
+    style E fill:#FFFACD,stroke:#333,stroke-width:1px
+    style F fill:#FFFACD,stroke:#333,stroke-width:1px
+    style G fill:#FFFACD,stroke:#333,stroke-width:1px
+    style H fill:#E0E0FF,stroke:#333,stroke-width:1px
+    style I fill:#E0E0FF,stroke:#333,stroke-width:1px
+    style J fill:#E0E0FF,stroke:#333,stroke-width:1px
+    style K fill:#FFD0D0,stroke:#333,stroke-width:2px
+    style L fill:#FFD0D0,stroke:#333,stroke-width:2px
+    style M fill:#FFD0D0,stroke:#333,stroke-width:2px
+    style N fill:#D0D0FF,stroke:#333,stroke-width:2px
+    style O fill:#D0D0FF,stroke:#333,stroke-width:2px
+```
